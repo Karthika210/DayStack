@@ -1,0 +1,107 @@
+:root {
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --ink: #202436;
+  --muted: #5d6278;
+  --line: #e4e4ee;
+  --indigo: #373287;
+  --lavender: #b9b3e3;
+  --mist: #eeecf9;
+  --high: #a8263f;
+  --medium: #875400;
+  --low: #3f6375;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+
+/* Layout: sidebar + main */
+.app { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { display: flex; flex-direction: column; gap: 36px; padding: 32px 22px; background: var(--mist); }
+main { width: 100%; max-width: 860px; margin: 0 auto; padding: 48px 32px; }
+
+.logo { display: flex; align-items: center; gap: 12px; font: 30px var(--serif); }
+/* Three stacked lines: the "stack" in DayStack */
+.logo-mark { width: 22px; height: 4px; background: var(--indigo); box-shadow: 0 -7px var(--lavender), 0 7px var(--ink); }
+
+.filters { display: flex; flex-direction: column; gap: 4px; }
+.filter-btn { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; border: 0; border-radius: 8px; background: none; text-align: left; }
+.filter-btn:hover { background: var(--surface); }
+.filter-btn.active { background: var(--indigo); color: #fff; }
+
+.progress { margin-top: auto; text-align: center; color: var(--muted); }
+.ring { --value: 0%; display: grid; place-items: center; width: 140px; height: 140px; margin: 0 auto 12px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--mist) 80%, transparent 82%), conic-gradient(var(--indigo) var(--value), var(--lavender) 0); }
+.ring span { font: 38px var(--serif); color: var(--ink); }
+
+/* Welcome */
+.hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
+h1 { font: 400 clamp(40px, 6vw, 68px)/1 var(--serif); margin-bottom: 10px; }
+.hero p { color: var(--muted); }
+.date-stamp { display: flex; flex-direction: column; align-items: center; min-width: 100px; padding-left: 24px; border-left: 2px solid var(--lavender); }
+.date-stamp strong { font: 400 64px/1 var(--serif); color: var(--indigo); }
+
+/* Form */
+.composer { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 14px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(55, 50, 135, .07); }
+.wide, .error { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 700; color: var(--muted); }
+input, select { width: 100%; min-height: 46px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-weight: 400; color: var(--ink); }
+.form-actions { display: flex; gap: 8px; }
+.primary, .ghost { min-height: 46px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--indigo); font-weight: 700; }
+.primary { background: var(--indigo); color: #fff; }
+.primary:hover { background: var(--ink); }
+.ghost { background: none; color: var(--indigo); }
+.error { color: var(--high); font-size: 13px; }
+.error:empty { display: none; }
+
+/* Task list */
+.list-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 36px 0 14px; }
+h2 { font: 400 30px var(--serif); }
+.list-head input { max-width: 260px; background: var(--surface); }
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.task { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px 16px 16px 4px; border-left: 4px solid var(--tone); transition: transform .2s, box-shadow .2s; }
+.task:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(55, 50, 135, .1); }
+.task.high { --tone: var(--high); }
+.task.medium { --tone: var(--medium); }
+.task.low { --tone: var(--low); }
+.task input { width: 22px; min-height: 22px; accent-color: var(--indigo); }
+.title { font-weight: 700; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.priority { display: flex; align-items: center; gap: 6px; color: var(--tone); font-weight: 700; }
+/* Signal bars: more filled bars = higher priority */
+.bars { width: 16px; height: 12px; background: linear-gradient(90deg, var(--tone) 4px, transparent 4px 6px, var(--b2, var(--line)) 6px 10px, transparent 10px 12px, var(--b3, var(--line)) 12px); }
+.medium .bars { --b2: var(--tone); }
+.high .bars { --b2: var(--tone); --b3: var(--tone); }
+.overdue { color: var(--high); font-weight: 700; }
+.task.done .title { text-decoration: line-through; color: var(--muted); }
+.actions { display: flex; gap: 4px; }
+.actions button { padding: 8px 10px; background: none; border: 0; border-radius: 6px; color: var(--muted); }
+.actions button:hover { background: var(--mist); color: var(--indigo); }
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--lavender); border-radius: 16px; }
+
+@media (max-width: 760px) {
+  .app { display: block; }
+  .sidebar { gap: 20px; padding: 20px; }
+  .filters { flex-direction: row; flex-wrap: wrap; }
+  .progress { display: flex; align-items: center; gap: 16px; margin: 0; }
+  .ring { width: 90px; height: 90px; margin: 0; }
+  .ring span { font-size: 26px; }
+  main { padding: 28px 18px; }
+  .date-stamp { display: none; }
+  .composer { grid-template-columns: 1fr 1fr; }
+  .form-actions { grid-column: 1 / -1; }
+  .form-actions button { flex: 1; }
+  .task { grid-template-columns: auto minmax(0, 1fr); }
+  .actions { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task { transition: none; }
+  .task:hover { transform: none; }
+}

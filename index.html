@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DayStack | Task Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <p class="logo"><span class="logo-mark" aria-hidden="true"></span>DayStack</p>
+
+      <nav class="filters" aria-label="Filter tasks">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All tasks <span id="countAll">0</span></button>
+        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active <span id="countActive">0</span></button>
+        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed <span id="countCompleted">0</span></button>
+      </nav>
+
+      <section class="progress" aria-label="Task progress">
+        <div id="progressRing" class="ring" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100">
+          <span id="progressText">0%</span>
+        </div>
+        <p id="progressNote">No tasks yet</p>
+      </section>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <div>
+          <h1>Make today count.</h1>
+          <p id="summary"></p>
+        </div>
+        <time id="today" class="date-stamp"></time>
+      </header>
+
+      <form id="taskForm" class="composer" novalidate>
+        <label class="field wide">Task
+          <input type="text" id="taskInput" placeholder="What needs to be done?" maxlength="120" autocomplete="off" aria-describedby="formError">
+        </label>
+        <label class="field">Priority
+          <select id="priorityInput">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label class="field">Due date
+          <input type="date" id="dueInput">
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="primary">Add task</button>
+          <button type="button" id="cancelBtn" class="ghost" hidden>Cancel</button>
+        </div>
+        <p id="formError" class="error" role="alert"></p>
+      </form>
+
+      <div class="list-head">
+        <h2 id="listTitle">All tasks</h2>
+        <input type="search" id="searchInput" placeholder="Search tasks" aria-label="Search tasks">
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyMessage" class="empty" hidden></p>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
